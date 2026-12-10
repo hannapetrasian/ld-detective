@@ -60,7 +60,8 @@ p{margin:0 0 1em}
 strong,b{font-weight:600}
 h1,h2,h3,h4{font-family:var(--display);line-height:1.15;margin:0;font-weight:700;text-wrap:balance}
 h1,h2,h3,h4{text-wrap:balance}
-.lead{text-wrap:pretty}
+p,li,dd,figcaption,q,.lead{text-wrap:pretty}
+.open h2 .use{display:block;max-width:26ch}
 p,li,dd,figcaption,.capt{text-wrap:pretty}
 ul,ol{margin:0 0 1em;padding-left:1.2em}
 li{margin:.3em 0}
@@ -179,13 +180,15 @@ html.torch-fine .hero .hint{display:block}
 /* the torch: JS turns it on; without JS, or with reduced motion, all six stay in view */
 .dim{display:none}
 html.torch .dim{display:block}
+/* the warm light is drawn on the whole first screen, so it has no edges; the mask only reveals the causes */
+html.torch .hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(circle calc(var(--tr,230px) * 1.25) at var(--hx,-999px) var(--hy,-999px),rgba(255,226,160,.13),rgba(255,226,160,0) 70%)}
 html.torch .stage .lit{
-  background:radial-gradient(circle var(--tr,230px) at var(--tx,73%) var(--ty,68%),rgba(255,226,160,.16),rgba(0,0,0,0) 70%);
   -webkit-mask-image:radial-gradient(circle var(--tr,230px) at var(--tx,73%) var(--ty,68%),#000 55%,transparent 100%);
           mask-image:radial-gradient(circle var(--tr,230px) at var(--tx,73%) var(--ty,68%),#000 55%,transparent 100%)}
 html.torch .hero{cursor:crosshair}
 html.torch .hero .copy{cursor:auto}
-@media (prefers-reduced-motion:reduce){html.torch .dim{display:none}html.torch .stage .lit{-webkit-mask-image:none;mask-image:none;background:none}}
+@media (prefers-reduced-motion:reduce){html.torch .dim{display:none}html.torch .stage .lit{-webkit-mask-image:none;mask-image:none}html.torch .hero::before{content:none}}
 
 @media (max-width:1099px){
   .hero{grid-template-columns:minmax(0,1fr);align-items:start;row-gap:8px;padding-bottom:48px}
@@ -201,7 +204,7 @@ html.torch .hero .copy{cursor:auto}
   .note,.pinbox{left:21.8%;top:21%;width:56.4%}
   .note{padding:20px 18px 22px}
   .pinbox .pin{width:18px;height:18px;margin-left:-9px;top:-8px}
-  html.torch .stage .lit{-webkit-mask-image:radial-gradient(circle var(--tr,140px) at var(--tx,50%) var(--ty,45%),#000 55%,transparent 100%);mask-image:radial-gradient(circle var(--tr,140px) at var(--tx,50%) var(--ty,45%),#000 55%,transparent 100%);background:radial-gradient(circle var(--tr,140px) at var(--tx,50%) var(--ty,45%),rgba(255,226,160,.16),rgba(0,0,0,0) 70%)}
+  html.torch .stage .lit{-webkit-mask-image:radial-gradient(circle var(--tr,140px) at var(--tx,50%) var(--ty,45%),#000 55%,transparent 100%);mask-image:radial-gradient(circle var(--tr,140px) at var(--tx,50%) var(--ty,45%),#000 55%,transparent 100%)}
   .note p{font-size:16px}
   .cause b{font-size:20px}
   .c-know{--x:4.1%;--y:3.6%} .c-skill{--x:74.4%;--y:3.6%}
@@ -247,7 +250,9 @@ mark,.mk-word{background:linear-gradient(transparent 62%,var(--marker) 62%,var(-
 @media (max-width:700px){.body h3{margin-top:48px}}
 
 /* fold: depth behind a toggle; find-in-page, deep links and print open it */
-.fold-btn{margin:14px 0 4px}
+.fold-btn{margin:20px 0 8px}
+@media (max-width:420px){.fold-btn{padding:0 13px;font-size:14px;font-stretch:94%;gap:6px}}
+.ask + .fold-btn{margin-top:12px}
 .fold-btn .chev{display:inline-block;width:8px;height:8px;border-right:1.8px solid currentColor;border-bottom:1.8px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform var(--t)}
 .fold-btn[aria-expanded="true"] .chev{transform:rotate(-135deg) translate(-2px,0)}
 @media screen{
@@ -299,19 +304,20 @@ mark,.mk-word{background:linear-gradient(transparent 62%,var(--marker) 62%,var(-
 .ask .q::before{content:"\201C" / "";}
 .ask .q::after{content:"\201D" / "";}
 .ask .q.plain::before,.ask .q.plain::after{content:none}
-.ask .tech{display:block;margin-top:4px;font-size:var(--fs-cap);line-height:1.5;color:var(--ink-2)}
+.ask .tech{display:block;margin-top:8px;font-size:var(--fs-cap);line-height:1.5;color:var(--ink-2)}
 .ask .tech b{color:var(--ink)}
 .ask li.keep{border-top:0;padding-top:0}
 .ask li.keep .kb{display:block;margin-bottom:6px;font:600 15px/1.35 var(--display);color:var(--ink-2)}
 .ask li.keep .q{font:600 22px/1.4 var(--serif);color:var(--ink)}
+.ask li.keep .q::before{margin-left:-.42em}
 .ask li.keep .q::before,.ask li.keep .q::after{color:var(--link)}
 @media (max-width:700px){.ask li.keep .q{font-size:20px}}
-.wo{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:baseline;margin:16px 0 4px;max-width:var(--measure);font-size:var(--fs-text);line-height:1.6;color:var(--ink)}
+.wo{display:block;margin:16px 0 4px;max-width:var(--measure);font-size:var(--fs-text);line-height:1.6;color:var(--ink)}
+.wo b{margin-right:8px}
 .wo b{font:700 15px/1.6 var(--display);color:var(--no);white-space:nowrap}
 .wo.do b{color:var(--ok)}
 .wo b::before{content:"!";content:"!" / "";display:inline-grid;place-items:center;width:18px;height:18px;margin-right:7px;border-radius:50%;background:var(--no);color:#fff;font:700 11px/1 var(--display);vertical-align:1px}
 .wo.do b::before{content:"\2713";content:"\2713" / "";background:var(--ok)}
-@media (max-width:640px){.wo{grid-template-columns:minmax(0,1fr);row-gap:2px}}
 .notes{margin:16px 0;max-width:var(--measure);color:var(--ink)}
 .notes b{font:700 15px/1.6 var(--display);color:var(--ink-2);display:block}
 
@@ -751,6 +757,49 @@ footer.credit a{color:var(--ink);display:inline-flex;align-items:center;min-heig
 @media (hover:hover) and (pointer:fine){.share button:hover{border-color:var(--ink);background:var(--surface)}}
 .share .ico{width:15px;height:15px}
 
+/* ---------- detective details: pins, paper and the dotted thread from the first screen ---------- */
+.cmp.bad .said::before,.cold .file::before{content:"";position:absolute;top:-7px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--coral);box-shadow:0 1px 2px rgba(0,0,0,.35)}
+/* the request, pinned on paper like the note on the first screen */
+.cmp.bad .said{position:relative;margin:10px 0 16px;padding:20px 22px 18px;background:#FBF8F1;font-size:19px;line-height:1.45;transform:rotate(-1.2deg);box-shadow:0 1px 2px rgba(19,35,30,.08),0 14px 28px -16px rgba(19,35,30,.4)}
+/* the cold cases sit on a board: pinned, a little crooked */
+.cold .file{margin-top:6px}
+.cold .file:nth-child(3n+1){transform:rotate(-.7deg)}
+.cold .file:nth-child(3n+2){transform:rotate(.5deg)}
+.cold .file:nth-child(3n){transform:rotate(-.25deg)}
+/* the most useful question in the guide is the loudest line of its part */
+#clue-l .ask li.keep .q{font-size:30px;line-height:1.3}
+@media (max-width:700px){#clue-l .ask li.keep .q{font-size:24px}}
+/* So what? climbs a dotted thread to the hook */
+.ladder{position:relative;padding-left:30px}
+.ladder li:not(:last-child)::after{content:"";position:absolute;left:-25px;top:30px;bottom:-19px;width:3px;background:radial-gradient(circle,var(--coral) 1.3px,transparent 1.7px) center top/3px 8px repeat-y}
+.ladder li{position:relative}
+.ladder li::before{content:"";position:absolute;left:-29px;top:19px;width:11px;height:11px;border-radius:50%;background:var(--coral)}
+.ladder li:last-child::before{background:var(--brass);box-shadow:0 0 0 3px var(--paper),0 0 0 4.5px var(--ink)}
+@media (max-width:640px){.ladder li::before{top:16px}.ladder li:not(:last-child)::after{top:27px;bottom:-16px}}
+/* CLUE in four lines: four letters on one thread */
+@media (min-width:861px){
+  .clue4{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:32px;max-width:var(--wide);margin-top:32px}
+  .clue4::before{content:"";position:absolute;left:0;right:0;top:34px;height:3px;background:radial-gradient(circle,var(--coral) 1.3px,transparent 1.7px) left center/8px 3px repeat-x}
+  .clue4 li,.clue4 li:last-child{display:block;padding:0;border:0}
+  .clue4 .l{position:relative;display:inline-block;margin:0 0 16px;padding-right:22px;background:var(--paper);font-size:72px;font-stretch:88%;line-height:.95}
+  .clue4 .l::after{content:"";position:absolute;right:4px;top:29px;width:12px;height:12px;border-radius:50%;background:var(--coral)}
+  .clue4 a{display:block;font-size:19px}
+  .clue4 q{margin-top:8px;font-size:16px;line-height:1.5}
+}
+/* rules of evidence: the habit on the left, its rules on the right, large rule numbers */
+.rule3 .n{font-size:30px;font-stretch:88%;line-height:1}
+@media (min-width:861px){
+  .cluster{display:grid;grid-template-columns:minmax(0,240px) minmax(0,var(--measure));column-gap:48px;align-items:start;margin-top:48px;padding-top:28px;border-top:1px solid var(--line);max-width:var(--wide)}
+  .cluster h3{margin:0}
+  .cluster .rules3{margin:0}
+  .cluster .rule3:first-child{border-top:0;padding-top:0}
+}
+/* the handover: four moves in a 2 by 2 grid */
+@media (min-width:761px){
+  .hand{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;max-width:var(--wide)}
+  .hand li:nth-last-child(2){border-bottom:1px solid var(--line)}
+}
+
 /* ---------- motion: three moments, each plays once ---------- */
 /* 2. a part opens: the heading appears, a collage piece slides in from the edge */
 html.motion .open:not(.seen) h2{opacity:0}
@@ -870,7 +919,7 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
       <a class="btn brass" href="#main-case" data-play>Take the case <span class="meta">4 min</span></a>
       <a class="read" href="#start">Read the guide</a>
     </div>
-    <p class="by"><img src="img/hanna-petrasian.jpg" width="40" height="40" alt="" decoding="async"><span>By <a href="#author">Hanna Petrasian</a>, 12 years in learning</span></p>
+    <p class="by"><img src="img/hanna-petrasian.jpg" width="40" height="40" alt="" decoding="async"><span>By <a href="#author">Hanna Petrasian</a></span></p>
   </div>
   <p class="hint" aria-hidden="true">Move the torch to see what sits under the request</p>
   <figure class="stage">
@@ -928,7 +977,7 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
     <p class="capt">Got a real request on your desk? <a href="#intake">Run the intake</a>.</p>
 
     <h3 id="outcomes">What you’ll be able to do</h3>
-    <ul class="outcomes" data-fold data-fold-more="Show the four outcomes" data-fold-less="Hide the outcomes">
+    <ul class="outcomes">
       <li>turn a training request into a business problem in one conversation</li>
       <li>run the first 20-minute CLUE conversation with any stakeholder</li>
       <li>write an impact hypothesis a sponsor would sign</li>
@@ -1062,7 +1111,7 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
           <li><span class="q">Who’s losing sleep over that metric?</span></li>
           <li><span class="q">What have you already tried?</span></li>
         </ul>
-        <p class="wo do done"><b>Done when</b><span>“KPI X is at A, needs B, the gap costs Y” and the stakeholder nods. (<a href="#g-string">→ String Board</a>)</span></p>
+        <p class="wo do done"><b>Done when</b><span>“KPI X is at A, needs B, the gap costs Y” and the stakeholder nods. (<a href="#g-string">→&nbsp;String Board</a>)</span></p>
         <p class="wo"><b>Watch out</b><span>“We need training” is a solution, not a goal. Don’t argue with it. Ask about the problem behind it. If the request is about visibility, ask: “What does your leadership need to see, and by when?” Then plan a fix that gives the sponsor something to show.</span></p>
         <p class="capt"><a href="#cold-01">See cold case 01 →</a></p>
       </div>
@@ -1122,7 +1171,7 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
         </div>
 
         <p class="wo do done"><b>Done when</b><span>the gap type named out loud and agreed, or corrected with evidence.</span></p>
-        <p class="wo"><b>Watch out</b><span>Don’t run this step from a meeting room. Leaders describe the workflow they designed. Watch the one people actually run. (<a href="#g-dust">→ Fingerprint Dust</a>)</span></p>
+        <p class="wo"><b>Watch out</b><span>Don’t run this step from a meeting room. Leaders describe the workflow they designed. Watch the one people actually run. (<a href="#g-dust">→&nbsp;Fingerprint Dust</a>)</span></p>
         <p class="capt"><a href="#cold-03">See cold case 03 →</a></p>
       </div>
     </article>
@@ -1132,12 +1181,12 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
         <h3 id="h-u"><span class="l" aria-hidden="true">U</span><span>Uncover the root cause</span></h3>
         <ul class="ask">
           <li class="keep"><span class="kb">If you keep one question</span><span class="q">Tell me about the <em>last time</em> this went wrong. Walk me through it, step by step.</span><span class="tech"><b>The last-time question.</b> One real episode beats ten opinions about “usually”.</span></li>
-          <li><span class="q">Say more about that.</span><span class="tech"><b>The probe.</b> Then wait three seconds (<a href="#g-witness">→ Witness Interview</a>).</span></li>
+          <li><span class="q">Say more about that.</span><span class="tech"><b>The probe.</b> Then wait three seconds (<a href="#g-witness">→&nbsp;Witness Interview</a>).</span></li>
           <li><span class="q">If that were the cause, what would we expect to see in the data?</span></li>
           <li><span class="q">Who would disagree with this explanation?</span><span class="tech"><b>Triangulation.</b> Now go talk to that person.</span></li>
           <li><span class="q plain">Run the <a href="#g-whys">5 Whys chain</a>.</span></li>
         </ul>
-        <p class="wo do done"><b>Done when</b><span>two independent sources point at the same cause. (<a href="#g-witness">→ Witness Interview</a>)</span></p>
+        <p class="wo do done"><b>Done when</b><span>two independent sources point at the same cause. (<a href="#g-witness">→&nbsp;Witness Interview</a>)</span></p>
         <p class="wo"><b>Watch out</b><span>Stopping at the first plausible cause, especially the one your sponsor prefers. Check it against a second source first.</span></p>
         <p class="capt"><a href="#cold-02">See cold case 02 →</a></p>
       </div>
@@ -1445,7 +1494,7 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
     <div class="cluster">
       <h3>Prove it</h3>
       <div class="rules3">
-        <div class="rule3"><span class="n">1</span><h4>Report outcomes, not outputs</h4><p>Celebrate “onboarding time down 18%”, never “10 modules delivered”. (→ <a href="#three-rules">make, save or protect money</a>)</p><p class="dothis"><b>Do this</b>write the outcome sentence before the kickoff.</p></div>
+        <div class="rule3"><span class="n">1</span><h4>Report outcomes, not outputs</h4><p>Celebrate “onboarding time down 18%”, never “10 modules delivered”. (→&nbsp;<a href="#three-rules">make, save or protect money</a>)</p><p class="dothis"><b>Do this</b>write the outcome sentence before the kickoff.</p></div>
         <div class="rule3"><span class="n">2</span><h4>Start from a testable bet</h4><p>Not “we need leadership training” but a testable bet: <em>if we give managers structured feedback practice, escalation cases drop 25% within three months, measured in the case tracker.</em></p><p class="dothis"><b>Do this</b>if you can’t fill the template, you’re not ready to build.</p></div>
         <div class="rule3"><span class="n">3</span><h4>Capture the baseline first</h4><p>Capture the baseline before anything ships. Screenshot the dashboard. That picture is your before-and-after story. A randomized control group is rarely possible in L&amp;D, so use the realistic substitutes:</p><ul><li>a staggered rollout, pilot group against not-yet group</li><li>a before-and-after on a stable metric</li><li>a comparison against the trend line</li></ul><p class="dothis"><b>Do this</b>no baseline, no launch.</p></div>
       </div>
@@ -1455,15 +1504,15 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
       <h3>Ship it small</h3>
       <div class="rules3">
         <div class="rule3"><span class="n">4</span><h4>Ship the smallest pilot</h4><p>Small enough to run fast, clear enough to give a verdict. Iterate on behavior, not on feedback forms.</p><p class="dothis"><b>Do this</b>one cohort, six weeks, one metric.</p></div>
-        <div class="rule3"><span class="n">5</span><h4>Give every asset a sunset date</h4><p>Treat learning like a product: discovery → validation → launch → growth → optimization → sunset. An outdated course costs credibility every day it stays open.</p><p class="dothis"><b>Do this</b>every asset gets a review date and an owner at birth.</p></div>
+        <div class="rule3"><span class="n">5</span><h4>Give every asset a sunset date</h4><p>Treat learning like a product: discovery →&nbsp;validation →&nbsp;launch →&nbsp;growth →&nbsp;optimization →&nbsp;sunset. An outdated course costs credibility every day it stays open.</p><p class="dothis"><b>Do this</b>every asset gets a review date and an owner at birth.</p></div>
       </div>
     </div>
 
     <div class="cluster">
       <h3>Design the system, not the course</h3>
       <div class="rules3">
-        <div class="rule3"><span class="n">6</span><h4>Design the reinforcement loop</h4><p>Training alone rarely survives the workplace. The manager’s role, the tool changes and the workflow integration are part of the solution, or the solution fails.</p><p class="dothis"><b>Do this</b>name the Reinforcer in the plan (→ <a href="#g-string">String Board</a>). If that box is empty, stop.</p></div>
-        <div class="rule3"><span class="n">7</span><h4>Win the user and the buyer</h4><p>The user is the employee, the buyer is the business leader. If learners like it and no metric moves, you lose the budget. If the metric moves and learners hate it, you lose the users.</p><p class="dothis"><b>Do this</b>one sentence of value for each, side by side (→ <a href="#casefile">Case File §2</a>).</p></div>
+        <div class="rule3"><span class="n">6</span><h4>Design the reinforcement loop</h4><p>Training alone rarely survives the workplace. The manager’s role, the tool changes and the workflow integration are part of the solution, or the solution fails.</p><p class="dothis"><b>Do this</b>name the Reinforcer in the plan (→&nbsp;<a href="#g-string">String Board</a>). If that box is empty, stop.</p></div>
+        <div class="rule3"><span class="n">7</span><h4>Win the user and the buyer</h4><p>The user is the employee, the buyer is the business leader. If learners like it and no metric moves, you lose the budget. If the metric moves and learners hate it, you lose the users.</p><p class="dothis"><b>Do this</b>one sentence of value for each, side by side (→&nbsp;<a href="#casefile">Case File §2</a>).</p></div>
       </div>
     </div>
   </div>
@@ -1511,7 +1560,7 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
         <tr role="row">
           <th scope="row" class="c k" role="rowheader" data-l="§">§2</th>
           <td class="c" role="cell" data-l="Section"><strong>The Targets</strong><span class="sub">Audience &amp; success criteria</span></td>
-          <td class="c muted" role="cell" data-l="What goes in">Persona · jobs to be done · value for employee and business · KPIs baseline → target → time · leading indicators · threshold</td>
+          <td class="c muted" role="cell" data-l="What goes in">Persona · jobs to be done · value for employee and business · KPIs baseline →&nbsp;target →&nbsp;time · leading indicators · threshold</td>
           <td class="c k" role="cell" data-l="CLUE">C, L</td>
         </tr>
         <tr role="row">
@@ -1523,7 +1572,7 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
         <tr role="row">
           <th scope="row" class="c k" role="rowheader" data-l="§">§4</th>
           <td class="c" role="cell" data-l="Section"><strong>The Investigation Plan</strong><span class="sub">Roadmap</span></td>
-          <td class="c muted" role="cell" data-l="What goes in">Discovery → business case · Design → MVP · Pilot → the gate: scale / adjust / stop · Rollout · Optimization</td>
+          <td class="c muted" role="cell" data-l="What goes in">Discovery →&nbsp;business case · Design →&nbsp;MVP · Pilot →&nbsp;the gate: scale / adjust / stop · Rollout · Optimization</td>
           <td class="c k" role="cell" data-l="CLUE">U, E</td>
         </tr>
         <tr role="row">
@@ -1704,7 +1753,7 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
     </div>
     <ul class="hand">
       <li><h4>Bring the evidence, not the verdict</h4><p>“Here’s what we saw in six tickets” beats “your scorecard is wrong.”</p></li>
-      <li><h4>Name one owner, not a department</h4><p>A fix assigned to Ops is a fix nobody makes (→ <a href="#g-string">String Board</a>).</p></li>
+      <li><h4>Name one owner, not a department</h4><p>A fix assigned to Ops is a fix nobody makes (→&nbsp;<a href="#g-string">String Board</a>).</p></li>
       <li><h4>Ask for the smallest change that tests the diagnosis</h4><p>For example, one field, one line in a policy or one calendar default.</p></li>
       <li><h4>Let them have the win</h4><p>The support lead changed the scorecard, so the credit is theirs.</p></li>
     </ul>
@@ -2460,11 +2509,13 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
     var fine=window.matchMedia('(hover:hover) and (pointer:fine)');
     root.classList.add('torch');if(fine.matches)root.classList.add('torch-fine');
     var q=null,raf=0;
-    function size(){stage.style.setProperty('--tr',(stage.clientWidth<520?140:230)+'px');}
-    function put(x,y){stage.style.setProperty('--tx',x.toFixed(1)+'px');stage.style.setProperty('--ty',y.toFixed(1)+'px');}
+    function size(){hero.style.setProperty('--tr',(stage.clientWidth<520?140:230)+'px');}
+    function put(x,y){stage.style.setProperty('--tx',x.toFixed(1)+'px');stage.style.setProperty('--ty',y.toFixed(1)+'px');
+      hero.style.setProperty('--hx',(x+stage.offsetLeft).toFixed(1)+'px');hero.style.setProperty('--hy',(y+stage.offsetTop).toFixed(1)+'px');}
     function frame(){raf=0;if(!q)return;var b=stage.getBoundingClientRect();put(q[0]-b.left,q[1]-b.top);q=null;}
     function aim(x,y){q=[x,y];if(!raf)raf=requestAnimationFrame(frame);}
     size();window.addEventListener('resize',size);
+    var nar=stage.clientWidth<520;put(stage.clientWidth*(nar?.5:.73),stage.clientHeight*(nar?.45:.68));
     hero.addEventListener('pointermove',function(e){if(e.pointerType!=='touch')aim(e.clientX,e.clientY);});
     stage.addEventListener('pointerdown',function(e){aim(e.clientX,e.clientY);});
     stage.addEventListener('touchmove',function(e){var t=e.touches[0];if(t)aim(t.clientX,t.clientY);},{passive:true});
