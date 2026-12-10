@@ -596,6 +596,12 @@ button.ev[aria-pressed="true"]{border-color:var(--ink);background:var(--paper-2)
 }
 
 /* ---------- the main case, played ---------- */
+.game-entry{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin:16px 0 6px;max-width:var(--wide)}
+.game-entry[hidden]{display:none}
+.ge-t{flex:1 1 300px}
+.ge-t p{margin:0}
+.ge-best{margin-top:4px!important;font-size:var(--fs-cap);color:var(--ink-2)}
+@media (max-width:640px){.game-entry .btn{flex:1 1 100%;justify-content:center}}
 .game{margin:20px 0 6px;border-radius:var(--r-lg);background:var(--night);color:var(--on-night);padding:0 0 14px;--focus:var(--brass);max-width:var(--wide)}
 .game[hidden]{display:none}
 .gm-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px 0 22px}
@@ -908,7 +914,6 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
       <li><span class="l" aria-hidden="true">U</span><a href="#clue-u">Uncover the root cause</a><q>Tell me about the last time this went wrong. Walk me through it, step by step.</q></li>
       <li><span class="l" aria-hidden="true">E</span><a href="#clue-e">Execute a targeted solution</a><q>What’s the smallest pilot that would prove, or kill, this idea in six weeks?</q></li>
     </ol>
-    <p class="capt">C and L fit in the first 20-minute conversation. U and E come after it, once you have evidence.</p>
 
     <div class="case-in">
       <p><b>The main case: the cascade that never landed</b>Play one case through C, L, U and E, and see where training fits.</p>
@@ -1550,9 +1555,8 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
   <div class="body">
 
     <div>
-    <div class="prose"><h3 id="main-case">The main case: the cascade that never landed</h3><p class="capt">A composite of cases I’ve worked. The numbers show the shape, not one company’s record.</p></div>
+    <div class="prose"><h3 id="main-case">The main case: play the cascade that never landed</h3><p class="capt">A composite of cases I’ve worked. The numbers show the shape, not one company’s record.</p></div>
     <div class="game-entry no-print" id="caseEntry">
-      <span class="ge-ic" aria-hidden="true"><svg class="ico"><use href="#i-search"/></svg></span>
       <div class="ge-t"><p><b>Work it yourself first?</b> The solved case stays folded until you’re done.</p><p class="ge-best" id="caseBest" hidden></p></div>
       <button type="button" class="btn" id="takeCase">Take the case <svg class="ico sm" aria-hidden="true"><use href="#i-arrow"/></svg></button>
     </div>
@@ -1600,7 +1604,7 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
 </div>
     <p class="capt">The primary metric is a behavior you can count next month, not a survey you wait a year for. Closing the 37-point gap to the best department in one quarter isn’t a realistic target.</p>
 
-    <div class="card stamped" style="padding:18px 20px;margin:16px 0 6px">
+    <div class="summary">
       <span class="stamp" aria-hidden="true">Case closed</span>
       <div class="gt-wrap flush" data-cols="4"><table class="gt" role="table" aria-label="Case closed summary">
       <thead role="rowgroup"><tr role="row">
@@ -1624,7 +1628,7 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
 
     <div>
     <div class="prose">
-      <h3 id="cold-cases">The cold case files</h3>
+      <h3 id="cold-cases">Six cold cases: guess the gap, then check</h3>
       <p>In each case the fix sat upstream of skill. Take the question with you.</p>
     </div>
     <div class="toolrow cases no-print">
@@ -1682,7 +1686,7 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
     </div>
     <p class="capt tally no-print" id="coldTally" aria-live="polite" hidden></p>
 
-    <article class="file lost" id="cold-07"><span class="n">Cold case 07 · open for two quarters</span><h4>The case we lost</h4>
+    <article class="file lost" id="cold-07" data-fold data-fold-more="Read cold case 07, the one we lost" data-fold-less="Hide cold case 07"><span class="n">Cold case 07 · open for two quarters</span><h4>The case we lost</h4>
       <dl><dt>Asked for</dt><dd>Sales enablement for a line nobody was selling.</dd>
       <dt>Question</dt><dd>“What happens to a rep’s payout when they sell the new line instead of the old one?”</dd>
       <dt>Turned out</dt><dd><span class="g">Incentives</span>The new line paid less commission.</dd>
@@ -1692,18 +1696,18 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
 
     <div>
     <div class="prose">
-      <h3 id="handover">Who actually makes these fixes</h3>
+      <h3 id="handover">Hand each fix to the person who can make it</h3>
       <p>The head of sales ops changed the approval rule. The support lead reweighted the scorecard. IT flipped a permission. L&amp;D owned none of those fixes. The job was to find them and bring them to the right owner.</p>
     </div>
-    <div class="hand">
-      <div><div><h4>Bring the evidence, not the verdict.</h4><p>“Here’s what we saw in six tickets” beats “your scorecard is wrong.”</p></div></div>
-      <div><div><h4>Name one owner, not a department.</h4><p>A fix assigned to Ops is a fix nobody makes (→ <a href="#g-string">String Board</a>).</p></div></div>
-      <div><div><h4>Ask for the smallest change that tests the diagnosis.</h4><p>For example, one field, one line in a policy or one calendar default.</p></div></div>
-      <div><div><h4>Let them have the win.</h4><p>The support lead changed the scorecard, so the credit is theirs.</p></div></div>
-    </div>
+    <ul class="hand">
+      <li><h4>Bring the evidence, not the verdict</h4><p>“Here’s what we saw in six tickets” beats “your scorecard is wrong.”</p></li>
+      <li><h4>Name one owner, not a department</h4><p>A fix assigned to Ops is a fix nobody makes (→ <a href="#g-string">String Board</a>).</p></li>
+      <li><h4>Ask for the smallest change that tests the diagnosis</h4><p>For example, one field, one line in a policy or one calendar default.</p></li>
+      <li><h4>Let them have the win</h4><p>The support lead changed the scorecard, so the credit is theirs.</p></li>
+    </ul>
     </div>
 
-    <div class="prose"><h3 id="is-training">When training is the answer</h3><p>Build a course only if all three conditions below hold.</p></div>
+    <div class="prose"><h3 id="is-training">Build a course only when all three hold</h3></div>
     <div class="cc">
       <div class="yes">
         <h4><span class="mk" aria-hidden="true">✓</span>Build the course when</h4>
