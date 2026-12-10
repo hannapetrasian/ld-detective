@@ -234,10 +234,10 @@ section.case[id]{scroll-margin-top:calc(var(--top) - 40px)}
 .open .when{grid-column:1;margin:20px 0 0;font-style:italic;font-size:var(--fs-text);color:var(--ink-2);max-width:var(--measure)}
 .body > .prose:first-child > .lead{font-size:21px;line-height:1.55;margin-bottom:0}
 @media (max-width:700px){.body > .prose:first-child > .lead{font-size:19px}}
-.open .art{grid-column:2;grid-row:1/span 2;align-self:end;justify-self:end;width:240px;height:200px}
+.open .art{grid-column:2;grid-row:1/span 2;align-self:end;justify-self:end;width:240px;height:240px;margin-bottom:-12px}
 .open .art img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
 .open .art:empty{visibility:hidden}
-@media (max-width:860px){.open{grid-template-columns:minmax(0,1fr)}.open .art:empty{display:none}.open .art{grid-column:1;grid-row:auto;justify-self:start;width:160px;height:130px;margin-top:20px}}
+@media (max-width:860px){.open{grid-template-columns:minmax(0,1fr)}.open .art:empty{display:none}.open .art{grid-column:1;grid-row:1;justify-self:start;width:132px;height:132px;margin:0 0 12px -8px}}
 @media (max-width:700px){.open{margin-bottom:28px}.open .when{margin-top:12px}}
 
 .body h3{font:700 var(--fs-h3)/1.2 var(--display);margin:64px 0 16px;max-width:var(--measure)}
@@ -821,7 +821,7 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
   .hero h1{font-size:30pt;max-width:none}
   .wrap{padding:0}
   section.case{padding-top:0;break-before:page}
-  .open{margin-bottom:12pt}.open h2{font-size:24pt;max-width:none}.open .art:empty{display:none}
+  .open{margin-bottom:12pt}.open h2{font-size:24pt;max-width:none}.open .art{display:none}.open .art:empty{display:none}
   .open h2,html.motion .open:not(.seen) h2{opacity:1!important}
   .fold-item[hidden]{display:revert!important;content-visibility:visible!important}
   .body h3{margin-top:18pt;break-after:avoid}
@@ -952,7 +952,7 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
 <section class="case" id="start" aria-labelledby="h-start">
   <header class="open"><h2 id="h-start"><span class="mt">Start here:</span> <span class="use">the whole case in four minutes</span></h2>
     <p class="when">What you ask after a training request decides whether you build a course to order or find the business problem behind it.</p>
-    <div class="art" aria-hidden="true"></div></header>
+    <div class="art" aria-hidden="true"><img src="img/collage/start.webp" width="480" height="480" alt="" loading="lazy" decoding="async"></div></header>
   <div class="body">
     <figure class="six">
       <div class="grp"><p class="gh">A course can fix these two</p>
@@ -990,7 +990,7 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
 <section class="case" id="mindset" aria-labelledby="h-mindset">
   <header class="open"><h2 id="h-mindset"><span class="mt">The Detective Mindset:</span> <span class="use">talk about learning so the business listens</span></h2>
     <p class="when">Before any conversation with a business leader about learning.</p>
-    <div class="art" aria-hidden="true"></div></header>
+    <div class="art" aria-hidden="true"><img src="img/collage/mindset.webp" width="480" height="480" alt="" loading="lazy" decoding="async"></div></header>
   <div class="body">
     <div class="prose">
       <p class="lead">Most business leaders don’t ask how people learn. They ask how people perform. Describe your work by <mark>the number it moves</mark>, and they hear a partner instead of a cost center.</p>
@@ -1087,7 +1087,7 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
 <section class="case" id="clue" aria-labelledby="h-clue">
   <header class="open"><h2 id="h-clue"><span class="mt">The CLUE Method:</span> <span class="use">investigate before you build</span></h2>
     <p class="when">A training request just landed and you have one conversation before the scope gets locked.</p>
-    <div class="art" aria-hidden="true"></div></header>
+    <div class="art" aria-hidden="true"><img src="img/collage/clue.webp" width="480" height="480" alt="" loading="lazy" decoding="async"></div></header>
   <div class="body">
     <div class="prose">
       <p class="lead">Four moves, in order. C and L fit in <mark>the first 20-minute conversation</mark>. U and E come after it, once you have evidence.</p>
@@ -1361,7 +1361,7 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
 <section class="case" id="gadgets" aria-labelledby="h-gadgets">
   <header class="open"><h2 id="h-gadgets"><span class="mt">The Gadgets:</span> <span class="use">four tools for when the room runs on opinions</span></h2>
     <p class="when">The conversation is drifting toward opinions and you need it back on evidence.</p>
-    <div class="art" aria-hidden="true"></div></header>
+    <div class="art" aria-hidden="true"><img src="img/collage/gadgets.webp" width="480" height="480" alt="" loading="lazy" decoding="async"></div></header>
   <div class="body">
 
     <article class="gadget" id="g-whys" aria-labelledby="h-whys">
@@ -1485,7 +1485,7 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
 <section class="case" id="rules" aria-labelledby="h-rules">
   <header class="open"><h2 id="h-rules"><span class="mt">The 7 Rules of Evidence:</span> <span class="use">make your fix hold up under cross-examination</span></h2>
     <p class="when">You’re about to design, pitch or report on a solution.</p>
-    <div class="art" aria-hidden="true"></div></header>
+    <div class="art" aria-hidden="true"><img src="img/collage/rules.webp" width="480" height="480" alt="" loading="lazy" decoding="async"></div></header>
   <div class="body">
     <div class="prose">
       <p class="lead">Seven rules borrowed from how product teams ship, grouped into three habits.</p>
@@ -1522,7 +1522,7 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
 <section class="case" id="casefile" aria-labelledby="h-casefile">
   <header class="open"><h2 id="h-casefile"><span class="mt">The Master Case File:</span> <span class="use">a write-up that survives a steering committee</span></h2>
     <p class="when">The case needs the full investigation, and it’s time to open a formal file.</p>
-    <div class="art" aria-hidden="true"></div></header>
+    <div class="art" aria-hidden="true"><img src="img/collage/casefile.webp" width="480" height="480" alt="" loading="lazy" decoding="async"></div></header>
   <div class="body">
     <div class="prose">
       <p class="lead">Seven sections, each labeled with the CLUE letter it serves. Each answers a question a sponsor or steering committee will ask you.</p>
@@ -1603,7 +1603,7 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
 <section class="case" id="closed" aria-labelledby="h-closed">
   <header class="open"><h2 id="h-closed"><span class="mt">Case Closed:</span> <span class="use">the method, worked through seven cases</span></h2>
     <p class="when">You want to see the whole method run once, then decide what you build and what you hand over.</p>
-    <div class="art" aria-hidden="true"></div></header>
+    <div class="art" aria-hidden="true"><img src="img/collage/closed.webp" width="480" height="480" alt="" loading="lazy" decoding="async"></div></header>
   <div class="body">
 
     <div>
