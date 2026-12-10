@@ -95,9 +95,9 @@ input,textarea{caret-color:var(--link)}
 .top .acts a,#menuBtn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;min-height:44px;font:500 16px/1 var(--display);cursor:pointer;white-space:nowrap;border-radius:4px;-webkit-tap-highlight-color:transparent}
 #menuBtn .ico{width:18px;height:18px}
 @media (hover:hover) and (pointer:fine){.top .acts a:hover,#menuBtn:hover{color:var(--brass)}}
-.top :focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.top :focus-visible,.top .acts a:focus-visible,#menuBtn:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 html.paper-top .top{background:var(--paper);color:var(--ink);box-shadow:0 1px 0 var(--line)}
-html.paper-top .top :focus-visible{outline-color:var(--focus)}
+html.paper-top .top :focus-visible,html.paper-top .top .acts a:focus-visible,html.paper-top #menuBtn:focus-visible,html.nav-open #menuBtn:focus-visible{outline-color:var(--focus)}
 @media (hover:hover) and (pointer:fine){html.paper-top .top .acts a:hover,html.paper-top #menuBtn:hover{color:var(--link)}}
 html.nav-open .top{background:var(--paper);color:var(--ink);box-shadow:0 1px 0 var(--line)}
 @media (max-width:700px){.top .brand{font-size:16px}.top .acts .pg{display:none}}
