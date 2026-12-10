@@ -1011,7 +1011,7 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
     <div class="prose">
       <h3 id="dictionary">Swap ten L&amp;D terms for business words</h3>
     </div>
-    <div data-fold-rows="3" data-fold-label="phrases" class="gt-wrap pairs" data-cols="3"><table class="gt" role="table" aria-label="Translation dictionary">
+    <div class="gt-wrap pairs" data-cols="3"><table class="gt" role="table" aria-label="Translation dictionary">
       <thead role="rowgroup"><tr role="row">
         <th scope="col" class="h" role="columnheader" style="width:27.396%">Instead of saying</th>
         <th scope="col" class="h" role="columnheader" style="width:36.986%">Try saying</th>
@@ -1093,7 +1093,7 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
       <p class="lead">Four moves, in order. C and L fit in <mark>the first 20-minute conversation</mark>. U and E come after it, once you have evidence.</p>
     </div>
     <div class="prose"><h3 id="two-sizes">Pick the size: a quick read or a full investigation</h3></div>
-    <div data-fold data-fold-more="Compare the two sizes" data-fold-less="Hide the sizes">
+    <div>
     <div class="duo">
       <div><h4>The quick read, 20 minutes</h4><p>The C questions plus one L question, inside the conversation you were already having. Covers most requests.</p></div>
       <div><h4>The full investigation, one to two weeks</h4><p>Interviews, shadowing, a look at the data, a Case File. For a big audience, real budget, an executive sponsor, or a number leadership tracks every month.</p></div>
@@ -1267,7 +1267,7 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
       <h3 id="push-back">What to say when they push back</h3>
       <p>Sooner or later you’ll hear: “I don’t have time for questions. Just build it.” The reply below works even when they outrank you by three levels, because the parallel track costs the sponsor nothing.</p>
     </div>
-    <div data-fold-rows="0" data-fold-keep-last data-fold-label="replies" class="gt-wrap" data-cols="3"><table class="gt" role="table" aria-label="When they push back">
+    <div class="gt-wrap" data-cols="3"><table class="gt" role="table" aria-label="When they push back">
       <thead role="rowgroup"><tr role="row">
         <th scope="col" class="h" role="columnheader" style="width:24.095%">They say</th>
         <th scope="col" class="h" role="columnheader" style="width:48.194%">You say</th>
@@ -1543,7 +1543,7 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
       <a class="btn" href="files/case-file-template.docx"><svg class="ico sm" aria-hidden="true"><use href="#i-download"/></svg>Download the Case File template <span class="meta">Word</span></a>
     </div>
 
-    <div class="gt-wrap compact" data-cols="4" data-fold data-fold-more="Show what goes in each section" data-fold-less="Hide the sections"><table class="gt" role="table" aria-label="The Master Case File template">
+    <div class="gt-wrap compact" data-cols="4"><table class="gt" role="table" aria-label="The Master Case File template">
       <thead role="rowgroup"><tr role="row">
         <th scope="col" class="h" role="columnheader" style="width:58px">§</th>
         <th scope="col" class="h" role="columnheader" style="width:calc((100% - 132px)*.35385)">Section</th>
@@ -1738,7 +1738,7 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
     </div>
     <p class="capt tally no-print" id="coldTally" aria-live="polite" hidden></p>
 
-    <article class="file lost" id="cold-07" data-fold data-fold-more="Read cold case 07, the one we lost" data-fold-less="Hide cold case 07"><span class="n">Cold case 07 · open for two quarters</span><h4>The case we lost</h4>
+    <article class="file lost" id="cold-07"><span class="n">Cold case 07 · open for two quarters</span><h4>The case we lost</h4>
       <dl><dt>Asked for</dt><dd>Sales enablement for a line nobody was selling.</dd>
       <dt>Question</dt><dd>“What happens to a rep’s payout when they sell the new line instead of the old one?”</dd>
       <dt>Turned out</dt><dd><span class="g">Incentives</span>The new line paid less commission.</dd>
@@ -1936,19 +1936,6 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
     var items=[].slice.call(sec.querySelectorAll('.rule3 > p:not(.dothis), .rule3 > ul, .rule3 > .pron'));
     var intro=sec.querySelector('.body > .prose');if(!intro||!items.length)return;
     makeFold(items,intro,'Show the reasoning behind each rule','Hide the reasoning',true);
-  })();
-  // Sort the evidence: the exercise starts on request
-  (function(){
-    var so=document.getElementById('sortEvidence');if(!so)return;
-    var h=so.querySelector('h4'),items=[],n=h&&h.nextElementSibling;
-    while(n){items.push(n);n=n.nextElementSibling;}
-    if(h)makeFold(items,h,'Start the exercise','Close the exercise',true);
-  })();
-  // CLUE L: the field test stays open; the examples of each gap (and the note under them) sit behind a toggle
-  (function(){
-    var cc=document.querySelector('#clue-l .cc');if(!cc)return;
-    var items=[cc],n=cc.nextElementSibling;if(n&&n.matches('p.capt'))items.push(n);
-    makeFold(items,cc.previousElementSibling||cc,'Show examples of each gap','Hide the examples',true);
   })();
   // Main case: the solved table folds under the game, and the game opens it at the end
   var caseFold=null;
