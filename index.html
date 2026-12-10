@@ -59,7 +59,8 @@ img,svg{max-width:100%}
 p{margin:0 0 1em}
 strong,b{font-weight:600}
 h1,h2,h3,h4{font-family:var(--display);line-height:1.15;margin:0;font-weight:700;text-wrap:balance}
-h1,h2,h3,h4,.lead{text-wrap:balance}
+h1,h2,h3,h4{text-wrap:balance}
+.lead{text-wrap:pretty}
 p,li,dd,figcaption,.capt{text-wrap:pretty}
 ul,ol{margin:0 0 1em;padding-left:1.2em}
 li{margin:.3em 0}
@@ -216,17 +217,20 @@ html.torch .hero .copy{cursor:auto}
 main{display:block}
 .wrap{max-width:var(--wide);margin:0 auto;padding:0 var(--gutter) 80px}
 .prose,.body > p,.body > h3,.body > .lead{max-width:var(--measure)}
-section.case{padding-top:128px}
-@media (max-width:700px){section.case{padding-top:80px}.wrap{padding:0 16px 64px}}
+section.case{margin-top:112px;padding-top:96px;border-top:1px solid var(--line)}
+section.case#start{margin-top:0;border-top:0;padding-top:112px}
+@media (max-width:700px){section.case{margin-top:72px;padding-top:64px}section.case#start{padding-top:64px}.wrap{padding:0 16px 64px}}
 [id]{scroll-margin-top:calc(var(--top) + 20px)}
 section.case[id]{scroll-margin-top:calc(var(--top) - 40px)}
 
 /* the opening of each part: the metaphor's name and what it is for, in one line */
 .open{display:grid;grid-template-columns:minmax(0,1fr) 240px;column-gap:48px;align-items:end;margin:0 0 40px}
-.open h2{font:800 var(--fs-part)/1.04 var(--display);font-stretch:88%;letter-spacing:-.005em;margin:0;max-width:15ch}
+.open h2{font:800 var(--fs-part)/1.04 var(--display);font-stretch:88%;letter-spacing:-.005em;margin:0;max-width:21ch}
 .open h2 .mt{display:block;color:var(--ink)}
 .open h2 .use{display:block;color:var(--ink-2);font-weight:700}
-.open .when{grid-column:1;margin:18px 0 0;font-size:var(--fs-text);color:var(--ink-2);max-width:var(--measure)}
+.open .when{grid-column:1;margin:20px 0 0;font-style:italic;font-size:var(--fs-text);color:var(--ink-2);max-width:var(--measure)}
+.body > .prose:first-child > .lead{font-size:21px;line-height:1.55;margin-bottom:0}
+@media (max-width:700px){.body > .prose:first-child > .lead{font-size:19px}}
 .open .art{grid-column:2;grid-row:1/span 2;align-self:end;justify-self:end;width:240px;height:200px}
 .open .art img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
 .open .art:empty{visibility:hidden}
@@ -239,7 +243,7 @@ section.case[id]{scroll-margin-top:calc(var(--top) - 40px)}
 .lead{font-size:var(--fs-text);line-height:1.6;color:var(--ink)}
 .capt{font-size:var(--fs-cap);line-height:1.55;color:var(--ink-2);margin:10px 0 0;max-width:60ch}
 .capt em{font-style:italic}
-mark,.mk-word{background:linear-gradient(transparent 52%,var(--marker) 52%,var(--marker) 92%,transparent 92%);color:inherit;padding:0 .08em}
+mark,.mk-word{background:linear-gradient(transparent 62%,var(--marker) 62%,var(--marker) 96%,transparent 96%);color:inherit;padding:0 .08em}
 @media (max-width:700px){.body h3{margin-top:48px}}
 
 /* fold: depth behind a toggle; find-in-page, deep links and print open it */
@@ -348,7 +352,7 @@ mark,.mk-word{background:linear-gradient(transparent 52%,var(--marker) 52%,var(-
 .dothis b{font:700 15px/1.6 var(--display);color:var(--ok);margin-right:6px}
 
 /* ---------- part: CLUE ---------- */
-.clue{margin:72px 0 0;max-width:var(--wide)}
+.clue{margin:72px 0 0;padding-top:40px;border-top:1px solid var(--line);max-width:var(--wide)}
 .clue h3{display:flex;align-items:baseline;gap:16px;margin:0 0 12px}
 .clue h3 .l{font:800 56px/0.9 var(--display);font-stretch:88%;color:var(--ink);flex:none}
 @media (max-width:700px){.clue{margin-top:56px}.clue h3 .l{font-size:40px}}
@@ -377,7 +381,7 @@ mark,.mk-word{background:linear-gradient(transparent 52%,var(--marker) 52%,var(-
 .hyp b{font:600 15px/1 var(--display);background:var(--paper-2);border-radius:4px;padding:2px 6px}
 .hyp.filled{background:transparent;padding-left:0}
 .hyp.filled em{font-style:italic}
-.label-l{display:block;margin:28px 0 6px;font:700 18px/1.3 var(--display);color:var(--ink)}
+.body .label-l{display:block;margin:40px 0 10px;font:700 18px/1.3 var(--display);color:var(--ink)}
 
 /* tables: hairline rows, one component for the whole guide */
 .gt-wrap,.tl-wrap{margin:14px 0 6px;max-width:var(--wide)}
@@ -430,7 +434,9 @@ mark,.mk-word{background:linear-gradient(transparent 52%,var(--marker) 52%,var(-
 .body,.clue,.gadget,.case-card,.casebody{container-type:inline-size}
 
 /* ---------- part: the gadgets ---------- */
-.gadget{margin:64px 0 0;max-width:var(--wide)}
+.gadget{margin:40px 0 0;padding-top:32px;border-top:1px solid var(--line);max-width:var(--wide)}
+.gadget:first-of-type{margin-top:8px}
+@media (min-width:861px){.gadget > div{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);column-gap:48px;align-items:start}.gadget > div > header{grid-row:1/span 30}.gadget > div > :not(header){grid-column:2}.gadget .fold-btn{justify-self:start}.gadget .reach{margin-top:2px}}
 .gadget header{margin:0 0 8px}
 .gadget h3{margin:0}
 .gadget .use{display:block;margin-top:6px;font:600 15px/1.3 var(--display);color:var(--ink-2)}
@@ -896,7 +902,7 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
 <!-- ============ START HERE: THE CASE IN FOUR MINUTES ============ -->
 <section class="case" id="start" aria-labelledby="h-start">
   <header class="open"><h2 id="h-start"><span class="mt">Start here:</span> <span class="use">the whole case in four minutes</span></h2>
-    <p class="when">You know the message: “The team needs training on X. Can we get something running by next month?” What you ask next decides whether you build a course to order or find the business problem behind it.</p>
+    <p class="when">What you ask after a training request decides whether you build a course to order or find the business problem behind it.</p>
     <div class="art" aria-hidden="true"></div></header>
   <div class="body">
     <figure class="six">
@@ -904,7 +910,7 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
         <ul class="fix-l"><li><b><span>Knowledge</span></b><span>nobody ever told them</span></li><li><b><span>Skill</span></b><span>never done under pressure</span></li></ul></div>
       <div class="grp"><p class="gh hand">These four are a handover, not a course</p>
         <ul class="hand-l"><li><b>Process</b><span>broken upstream</span></li><li><b>Tools</b><span>fail when used</span></li><li><b>Incentives</b><span>point the other way</span></li><li><b>Expectations</b><span>never said out loud</span></li></ul></div>
-      <figcaption>Every request arrives as a request for training. CLUE finds out which of the six sits underneath. Four of them won’t move, however good the course is.</figcaption>
+      <figcaption>Every request arrives as a request for training. CLUE finds out which of the six sits underneath. <mark>Four of them won’t move</mark>, however good the course is.</figcaption>
     </figure>
 
     <h3 id="clue-in-four">CLUE in four lines</h3>
@@ -938,7 +944,7 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
     <div class="art" aria-hidden="true"></div></header>
   <div class="body">
     <div class="prose">
-      <p class="lead">Most business leaders don’t ask how people learn. They ask how people perform. Describe your work by the number it moves, and they hear a partner instead of a cost center.</p>
+      <p class="lead">Most business leaders don’t ask how people learn. They ask how people perform. Describe your work by <mark>the number it moves</mark>, and they hear a partner instead of a cost center.</p>
     </div>
 
     <div class="prose"><h3 id="first-interview">Answer “we need a workshop” with a question about cost</h3></div>
@@ -1035,7 +1041,7 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
     <div class="art" aria-hidden="true"></div></header>
   <div class="body">
     <div class="prose">
-      <p class="lead">Four moves, in order. C and L fit in the first 20-minute conversation. U and E come after it, once you have evidence.</p>
+      <p class="lead">Four moves, in order. C and L fit in <mark>the first 20-minute conversation</mark>. U and E come after it, once you have evidence.</p>
     </div>
     <div class="prose"><h3 id="two-sizes">Pick the size: a quick read or a full investigation</h3></div>
     <div data-fold data-fold-more="Compare the two sizes" data-fold-less="Hide the sizes">
@@ -1065,10 +1071,7 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
     <article class="clue" id="clue-l" aria-labelledby="h-l">
       <div class="content">
         <h3 id="h-l"><span class="l" aria-hidden="true">L</span><span>Look at the environment</span></h3>
-        <p class="goal"><strong>You leave with the gap named.</strong> There are six kinds, adapted from Thomas Gilbert, and most cases have two or three at once.</p>
-        <ul class="gaps6" aria-label="The six gaps">
-          <li>Knowledge<span>nobody ever told them</span></li><li>Skill<span>never done under pressure</span></li><li>Process<span>broken upstream</span></li><li>Tools<span>fail when used</span></li><li>Incentives<span>point the other way</span></li><li>Expectations<span>never said out loud</span></li>
-        </ul>
+        <p class="goal"><strong>You leave with the gap named.</strong> There are six kinds (<a href="#start">see the scheme</a>), adapted from Thomas Gilbert, and most cases have two or three at once.</p>
         <ul class="ask">
           <li class="keep"><span class="kb">If you keep one question</span><span class="q">If we trained everyone tomorrow and the training was perfect, what would still get in the way?</span><span class="tech"><b>The most useful question in this guide.</b> The answer lists the gaps that sit in the environment, not in people.</span></li>
           <li><span class="q">Could your best performer do this today? What do they do differently?</span><span class="tech"><b>The bright-spot contrast.</b> If one person can, it isn’t purely skills, and you’ve found your expert witness.</span></li>
@@ -1697,7 +1700,7 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
     <div>
     <div class="prose">
       <h3 id="handover">Hand each fix to the person who can make it</h3>
-      <p>The head of sales ops changed the approval rule. The support lead reweighted the scorecard. IT flipped a permission. L&amp;D owned none of those fixes. The job was to find them and bring them to the right owner.</p>
+      <p>The head of sales ops changed the approval rule. The support lead reweighted the scorecard. IT flipped a permission. <mark>L&amp;D owned none of those fixes.</mark> The job was to find them and bring them to the right owner.</p>
     </div>
     <ul class="hand">
       <li><h4>Bring the evidence, not the verdict</h4><p>“Here’s what we saw in six tickets” beats “your scorecard is wrong.”</p></li>
