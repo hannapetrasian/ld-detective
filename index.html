@@ -79,7 +79,8 @@ input,textarea{caret-color:var(--link)}
 @media (hover:hover) and (pointer:fine){.btn.ghost:hover{background:var(--surface);border-color:var(--ink);color:var(--ink)}}
 .btn.brass{background:var(--brass);border-color:var(--brass);color:var(--night)}
 @media (hover:hover) and (pointer:fine){.btn.brass:hover{background:#F1D184;border-color:#F1D184;color:var(--night)}}
-.btn .meta{font-weight:500;color:#3D4B44}
+.btn .meta{font-weight:500;color:#BFC8BC}
+.btn.brass .meta{color:#3D4B44}
 .btn[aria-disabled="true"]{opacity:.5;cursor:not-allowed}
 .tbtn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line-ctl);color:var(--ink);font:600 15px/1.2 var(--display);cursor:pointer;background:transparent;transition:background var(--t),border-color var(--t);-webkit-tap-highlight-color:transparent}
 @media (hover:hover) and (pointer:fine){.tbtn:hover{border-color:var(--ink);background:var(--surface)}}
@@ -1482,10 +1483,10 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
     </div>
 
     <div class="dl">
-      <a class="btn" href="files/case-file-template.docx"><svg class="ico sm" aria-hidden="true"><use href="#i-download"/></svg>Blank Case File template <span class="meta">DOCX</span></a>
+      <a class="btn" href="files/case-file-template.docx"><svg class="ico sm" aria-hidden="true"><use href="#i-download"/></svg>Download the Case File template <span class="meta">Word</span></a>
     </div>
 
-    <div class="gt-wrap compact" data-cols="4"><table class="gt" role="table" aria-label="The Master Case File template">
+    <div class="gt-wrap compact" data-cols="4" data-fold data-fold-more="Show what goes in each section" data-fold-less="Hide the sections"><table class="gt" role="table" aria-label="The Master Case File template">
       <thead role="rowgroup"><tr role="row">
         <th scope="col" class="h" role="columnheader" style="width:58px">§</th>
         <th scope="col" class="h" role="columnheader" style="width:calc((100% - 132px)*.35385)">Section</th>
