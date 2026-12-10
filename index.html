@@ -61,7 +61,7 @@ strong,b{font-weight:600}
 h1,h2,h3,h4{font-family:var(--display);line-height:1.15;margin:0;font-weight:700;text-wrap:balance}
 h1,h2,h3,h4{text-wrap:balance}
 p,li,dd,figcaption,q,.lead{text-wrap:pretty}
-.open h2 .use{display:block;max-width:26ch}
+.opening h2 .use{display:block;max-width:26ch}
 p,li,dd,figcaption,.capt{text-wrap:pretty}
 ul,ol{margin:0 0 1em;padding-left:1.2em}
 li{margin:.3em 0}
@@ -227,18 +227,18 @@ section.case#start{margin-top:0;border-top:0;padding-top:112px}
 section.case[id]{scroll-margin-top:calc(var(--top) - 40px)}
 
 /* the opening of each part: the metaphor's name and what it is for, in one line */
-.open{display:grid;grid-template-columns:minmax(0,1fr) 240px;column-gap:48px;align-items:end;margin:0 0 40px}
-.open h2{font:800 var(--fs-part)/1.04 var(--display);font-stretch:88%;letter-spacing:-.005em;margin:0;max-width:21ch}
-.open h2 .mt{display:block;color:var(--ink)}
-.open h2 .use{display:block;color:var(--ink-2);font-weight:700}
-.open .when{grid-column:1;margin:20px 0 0;font-style:italic;font-size:var(--fs-text);color:var(--ink-2);max-width:var(--measure)}
+.opening{display:grid;grid-template-columns:minmax(0,1fr) 240px;column-gap:48px;align-items:end;margin:0 0 40px}
+.opening h2{font:800 var(--fs-part)/1.04 var(--display);font-stretch:88%;letter-spacing:-.005em;margin:0;max-width:21ch}
+.opening h2 .mt{display:block;color:var(--ink)}
+.opening h2 .use{display:block;color:var(--ink-2);font-weight:700}
+.opening .when{grid-column:1;margin:20px 0 0;font-style:italic;font-size:var(--fs-text);color:var(--ink-2);max-width:var(--measure)}
 .body > .prose:first-child > .lead{font-size:21px;line-height:1.55;margin-bottom:0}
 @media (max-width:700px){.body > .prose:first-child > .lead{font-size:19px}}
-.open .art{grid-column:2;grid-row:1/span 2;align-self:end;justify-self:end;width:240px;height:240px;margin-bottom:-12px}
-.open .art img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
-.open .art:empty{visibility:hidden}
-@media (max-width:860px){.open{grid-template-columns:minmax(0,1fr)}.open .art:empty{display:none}.open .art{grid-column:1;grid-row:1;justify-self:start;width:132px;height:132px;margin:0 0 12px -8px}}
-@media (max-width:700px){.open{margin-bottom:28px}.open .when{margin-top:12px}}
+.opening .art{grid-column:2;grid-row:1/span 2;align-self:end;justify-self:end;width:240px;height:240px;margin-bottom:-12px}
+.opening .art img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.opening .art:empty{visibility:hidden}
+@media (max-width:860px){.opening{grid-template-columns:minmax(0,1fr)}.opening .art:empty{display:none}.opening .art{grid-column:1;grid-row:1;justify-self:start;width:132px;height:132px;margin:0 0 12px -8px}}
+@media (max-width:700px){.opening{margin-bottom:28px}.opening .when{margin-top:12px}}
 
 .body h3{font:700 var(--fs-h3)/1.2 var(--display);margin:64px 0 16px;max-width:var(--measure)}
 .body h4{font:700 18px/1.3 var(--display);margin:0 0 6px}
@@ -802,13 +802,13 @@ footer.credit a{color:var(--ink);display:inline-flex;align-items:center;min-heig
 
 /* ---------- motion: three moments, each plays once ---------- */
 /* 2. a part opens: the heading appears, a collage piece slides in from the edge */
-html.motion .open:not(.seen) h2{opacity:0}
-html.motion .open:not(.seen) .art img{opacity:0;transform:translateX(48px)}
-html.motion .open h2{transition:opacity 500ms var(--ease)}
-html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms var(--ease)}
+html.motion .opening:not(.seen) h2{opacity:0}
+html.motion .opening:not(.seen) .art img{opacity:0;transform:translateX(48px)}
+html.motion .opening h2{transition:opacity 500ms var(--ease)}
+html.motion .opening .art img{transition:opacity 500ms var(--ease),transform 500ms var(--ease)}
 /* 3. cold cases fan out of the stack (JS sets the stacked transform, then lets it go) */
 .cold .file.fan{transition:transform 500ms var(--ease),opacity 500ms var(--ease)}
-@media (prefers-reduced-motion:reduce){html.motion .open:not(.seen) h2,html.motion .open:not(.seen) .art img{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html.motion .opening:not(.seen) h2,html.motion .opening:not(.seen) .art img{opacity:1;transform:none}}
 
 /* ---------- print ---------- */
 @media print{
@@ -821,8 +821,8 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
   .hero h1{font-size:30pt;max-width:none}
   .wrap{padding:0}
   section.case{padding-top:0;break-before:page}
-  .open{margin-bottom:12pt}.open h2{font-size:24pt;max-width:none}.open .art{display:none}.open .art:empty{display:none}
-  .open h2,html.motion .open:not(.seen) h2{opacity:1!important}
+  .opening{margin-bottom:12pt}.opening h2{font-size:24pt;max-width:none}.opening .art{display:none}.opening .art:empty{display:none}
+  .opening h2,html.motion .opening:not(.seen) h2{opacity:1!important}
   .fold-item[hidden]{display:revert!important;content-visibility:visible!important}
   .body h3{margin-top:18pt;break-after:avoid}
   .body h4{break-after:avoid}
@@ -838,7 +838,7 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
   .cold .file{transform:none!important;opacity:1!important}
   html:not(.print-case) .oc{display:none!important}
   html.print-case main .wrap > :not(#clue),
-  html.print-case #clue > .open,
+  html.print-case #clue > .opening,
   html.print-case #clue > .body > :not(#openCase),
   html.print-case #openCase > :not(.oc-print),
   html.print-case .hero{display:none!important}
@@ -950,7 +950,7 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
 
 <!-- ============ START HERE: THE CASE IN FOUR MINUTES ============ -->
 <section class="case" id="start" aria-labelledby="h-start">
-  <header class="open"><h2 id="h-start"><span class="mt">Start here:</span> <span class="use">the whole case in four minutes</span></h2>
+  <header class="opening"><h2 id="h-start"><span class="mt">Start here:</span> <span class="use">the whole case in four minutes</span></h2>
     <p class="when">What you ask after a training request decides whether you build a course to order or find the business problem behind it.</p>
     <div class="art" aria-hidden="true"><img src="img/collage/start.webp" width="480" height="480" alt="" loading="lazy" decoding="async"></div></header>
   <div class="body">
@@ -988,7 +988,7 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
 
 <!-- ============ THE DETECTIVE MINDSET ============ -->
 <section class="case" id="mindset" aria-labelledby="h-mindset">
-  <header class="open"><h2 id="h-mindset"><span class="mt">The Detective Mindset:</span> <span class="use">talk about learning so the business listens</span></h2>
+  <header class="opening"><h2 id="h-mindset"><span class="mt">The Detective Mindset:</span> <span class="use">talk about learning so the business listens</span></h2>
     <p class="when">Before any conversation with a business leader about learning.</p>
     <div class="art" aria-hidden="true"><img src="img/collage/mindset.webp" width="480" height="480" alt="" loading="lazy" decoding="async"></div></header>
   <div class="body">
@@ -1085,7 +1085,7 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
 
 <!-- ============ THE CLUE METHOD ============ -->
 <section class="case" id="clue" aria-labelledby="h-clue">
-  <header class="open"><h2 id="h-clue"><span class="mt">The CLUE Method:</span> <span class="use">investigate before you build</span></h2>
+  <header class="opening"><h2 id="h-clue"><span class="mt">The CLUE Method:</span> <span class="use">investigate before you build</span></h2>
     <p class="when">A training request just landed and you have one conversation before the scope gets locked.</p>
     <div class="art" aria-hidden="true"><img src="img/collage/clue.webp" width="480" height="480" alt="" loading="lazy" decoding="async"></div></header>
   <div class="body">
@@ -1359,7 +1359,7 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
 
 <!-- ============ THE GADGETS ============ -->
 <section class="case" id="gadgets" aria-labelledby="h-gadgets">
-  <header class="open"><h2 id="h-gadgets"><span class="mt">The Gadgets:</span> <span class="use">four tools for when the room runs on opinions</span></h2>
+  <header class="opening"><h2 id="h-gadgets"><span class="mt">The Gadgets:</span> <span class="use">four tools for when the room runs on opinions</span></h2>
     <p class="when">The conversation is drifting toward opinions and you need it back on evidence.</p>
     <div class="art" aria-hidden="true"><img src="img/collage/gadgets.webp" width="480" height="480" alt="" loading="lazy" decoding="async"></div></header>
   <div class="body">
@@ -1483,7 +1483,7 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
 
 <!-- ============ THE 7 RULES OF EVIDENCE ============ -->
 <section class="case" id="rules" aria-labelledby="h-rules">
-  <header class="open"><h2 id="h-rules"><span class="mt">The 7 Rules of Evidence:</span> <span class="use">make your fix hold up under cross-examination</span></h2>
+  <header class="opening"><h2 id="h-rules"><span class="mt">The 7 Rules of Evidence:</span> <span class="use">make your fix hold up under cross-examination</span></h2>
     <p class="when">You’re about to design, pitch or report on a solution.</p>
     <div class="art" aria-hidden="true"><img src="img/collage/rules.webp" width="480" height="480" alt="" loading="lazy" decoding="async"></div></header>
   <div class="body">
@@ -1520,7 +1520,7 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
 
 <!-- ============ THE MASTER CASE FILE ============ -->
 <section class="case" id="casefile" aria-labelledby="h-casefile">
-  <header class="open"><h2 id="h-casefile"><span class="mt">The Master Case File:</span> <span class="use">a write-up that survives a steering committee</span></h2>
+  <header class="opening"><h2 id="h-casefile"><span class="mt">The Master Case File:</span> <span class="use">a write-up that survives a steering committee</span></h2>
     <p class="when">The case needs the full investigation, and it’s time to open a formal file.</p>
     <div class="art" aria-hidden="true"><img src="img/collage/casefile.webp" width="480" height="480" alt="" loading="lazy" decoding="async"></div></header>
   <div class="body">
@@ -1601,7 +1601,7 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
 
 <!-- ============ CASE CLOSED ============ -->
 <section class="case" id="closed" aria-labelledby="h-closed">
-  <header class="open"><h2 id="h-closed"><span class="mt">Case Closed:</span> <span class="use">the method, worked through seven cases</span></h2>
+  <header class="opening"><h2 id="h-closed"><span class="mt">Case Closed:</span> <span class="use">the method, worked through seven cases</span></h2>
     <p class="when">You want to see the whole method run once, then decide what you build and what you hand over.</p>
     <div class="art" aria-hidden="true"><img src="img/collage/closed.webp" width="480" height="480" alt="" loading="lazy" decoding="async"></div></header>
   <div class="body">
@@ -2458,7 +2458,7 @@ html.motion .open .art img{transition:opacity 500ms var(--ease),transform 500ms 
     });
     // Motion 2: a part opens. The heading appears; a collage piece, if there is one, slides in from the edge
     root.classList.add('motion');
-    [].forEach.call(document.querySelectorAll('.open'),function(o){once(o,.4,function(){o.classList.add('seen');});});
+    [].forEach.call(document.querySelectorAll('.opening'),function(o){once(o,.4,function(){o.classList.add('seen');});});
     // Motion 3: the cold cases fan out of one stack, 40 ms apart
     var cold=document.querySelector('.cold');
     if(cold){once(cold,.2,function(){
