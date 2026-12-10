@@ -15,18 +15,18 @@ async def main():
         ctx=await b.new_context(viewport={'width':1440,'height':900},reduced_motion='reduce'); page=await ctx.new_page()
         errs=[]; page.on('pageerror',lambda e:errs.append(str(e))); page.on('console',lambda m: errs.append(m.text) if m.type=='error' else None)
         await page.goto(f'http://localhost:{PORT}/index.html',wait_until='networkidle')
-        # 1. scroll slowly through File 03 and record pill highlights
+        # 1. scroll slowly through the CLUE part and record which part Contents marks as current (v9: no pill bars)
         seq=[]
         top=await page.evaluate("document.getElementById('clue').getBoundingClientRect().top+scrollY")
         end=await page.evaluate("document.getElementById('gadgets').getBoundingClientRect().top+scrollY")
         y=top
         while y<end:
             await page.evaluate(f"window.scrollTo({{top:{y},behavior:'instant'}})"); await page.wait_for_timeout(60)
-            cur=await page.evaluate("(()=>{const a=document.querySelector('#clue nav.pills a[aria-current=true]');return a?a.textContent:null})()")
+            cur=await page.evaluate("(()=>{const a=document.querySelector('#nav a.item[aria-current=true] b');return a?a.textContent:null})()")
             if not seq or seq[-1]!=cur: seq.append(cur)
             y+=300
-        r['pills03_sequence']=seq
-        # 2. anchors land clear of sticky pills: target top >= 84
+        r['current03_sequence']=seq
+        # 2. anchors land clear of the fixed header
         lands={}
         for h in ['#clue-c','#push-back','#is-training','#clue']:
             await page.goto(f'http://localhost:{PORT}/index.html{h}',wait_until='networkidle'); await page.wait_for_timeout(300)
@@ -57,7 +57,7 @@ async def main():
         # 6. keyboard: tab reaches skip link, ten-minute CTA is a link
         await page.goto(f'http://localhost:{PORT}/index.html',wait_until='networkidle')
         await page.keyboard.press('Tab'); r['first_tab']=await page.evaluate("document.activeElement.textContent")
-        r['intake_href']=await page.get_attribute('.masthead .cta a[href="#intake"]','href')
+        r['intake_href']=await page.get_attribute('#start a[href="#intake"]','href')
         # 7. read ticks after scrolling to the end
         await page.evaluate("window.scrollTo(0,document.body.scrollHeight)"); await page.wait_for_timeout(500)
         r['read_store']=await page.evaluate("localStorage.getItem('ldd-read')")

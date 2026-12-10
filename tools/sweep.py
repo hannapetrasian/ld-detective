@@ -63,16 +63,18 @@ async def main():
         r['totop_visible']=await pg.evaluate("document.getElementById('totop').classList.contains('show')")
         await pg.click('#totop'); await pg.wait_for_timeout(900)
         r['totop_scrollY']=await pg.evaluate("Math.round(scrollY)"); r['totop_focus_h1']=await pg.evaluate("document.activeElement.tagName")
-        # 6. progress bar moves
+        # 6. the header turns to paper after the first screen (v9: replaces the progress bar)
         await pg.evaluate("window.scrollTo({top:document.body.scrollHeight,behavior:'instant'})"); await pg.wait_for_timeout(300)
-        r['progress_at_end']=await pg.evaluate("document.getElementById('pbar').style.transform")
-        # 7. welcome-back toast on revisit, its Continue link and dismiss
+        r['paper_header_at_end']=await pg.evaluate("document.documentElement.classList.contains('paper-top')")
+        # 7. on a revisit, Contents offers "Continue where you stopped" (v9: replaces the welcome-back toast)
         pg2=await ctx.new_page(); pg2.on('pageerror',lambda e:errs.append('pageerror(p2): '+str(e)))
         await pg2.goto(U,wait_until='networkidle'); await pg2.wait_for_timeout(500)
-        r['toast_shown']=await pg2.evaluate("!document.getElementById('toast').hidden")
-        r['toast_text']=await pg2.evaluate("document.getElementById('toast').textContent.trim()")
-        if r['toast_shown']:
-            await pg2.click('#toast button'); await pg2.wait_for_timeout(400); r['toast_dismissed']=await pg2.evaluate("document.getElementById('toast').hidden")
+        r['resume_shown']=await pg2.evaluate("!document.getElementById('resume').hidden")
+        r['resume_text']=await pg2.evaluate("document.getElementById('resume').textContent.trim()")
+        r['nav_inert_closed']=await pg2.evaluate("document.getElementById('nav').inert")
+        if r['resume_shown']:
+            await pg2.click('#menuBtn'); await pg2.wait_for_timeout(400); await pg2.click('#resume'); await pg2.wait_for_timeout(700)
+            r['resume_lands_px']=await pg2.evaluate("(()=>{const id=document.getElementById('resume').getAttribute('href').slice(1);return Math.round(document.getElementById(id).getBoundingClientRect().top)})()")
         # 8. deep links to every section and cold case in fresh pages
         deep={}
         for hsh in ['#start','#mindset','#clue','#gadgets','#rules','#casefile','#closed','#cold-05','#push-back','#is-training']:
@@ -90,7 +92,7 @@ async def main():
             if info['end']: break
             if not info['vis']: hidden.append(info['t'])
         r['tab_stops']=n; r['tab_hidden_focus']=hidden
-        # 10. mobile: menu open/close via button, link click closes, outside click closes, pills scroll
+        # 10. mobile: menu open/close via button, link click closes, outside click closes, closed menu is inert
         m=await b.new_context(viewport={'width':375,'height':800},reduced_motion='reduce'); mp=await m.new_page(); mp.on('pageerror',lambda e:errs.append('pageerror(m): '+str(e)))
         await mp.goto(U,wait_until='networkidle'); await mp.wait_for_timeout(400)
         await mp.click('#menuBtn'); await mp.wait_for_timeout(350); r['m_menu_open']=await mp.evaluate("document.getElementById('nav').classList.contains('open')")
@@ -100,7 +102,7 @@ async def main():
         await mp.click('#menuBtn'); await mp.wait_for_timeout(350); await mp.mouse.click(360,400); await mp.wait_for_timeout(350)
         r['m_menu_closed_outside']=await mp.evaluate("!document.getElementById('nav').classList.contains('open')")
         r['m_body_scroll_restored']=await mp.evaluate("document.body.style.overflow===''")
-        r['m_pills_scrollable']=await mp.evaluate("(()=>{const p=document.querySelector('#clue nav.pills');return p.scrollWidth>p.clientWidth})()")
+        r['m_nav_inert_closed']=await mp.evaluate("document.getElementById('nav').inert")
         await mp.click('#cold-02 .pick button.ch >> nth=1'); r['m_reveal']=await mp.evaluate("document.getElementById('cold-02').classList.contains('open')")
         # 11. reduced motion honoured
         rm=await b.new_context(viewport={'width':1440,'height':900},reduced_motion='reduce'); rp=await rm.new_page()

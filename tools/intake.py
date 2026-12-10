@@ -19,8 +19,8 @@ async def main():
     await pg.goto(U,wait_until='networkidle')
     r['form_hidden_initially']=await pg.evaluate("document.querySelector('.oc-form').hidden")
     r['fold_btn']=await pg.evaluate("document.querySelector('#openCase .fold-btn').textContent.trim()")
-    # hero CTA opens the sheet and lands under the pills
-    await pg.click('.masthead .cta a[href="#intake"]'); await pg.wait_for_timeout(300)
+    # the quick case links to the sheet, which opens and lands under the header (v9: the link moved from the hero)
+    await pg.click('#start a[href="#intake"]'); await pg.wait_for_timeout(300)
     r['form_open_after_hero']=not await pg.evaluate("document.querySelector('.oc-form').hidden")
     r['heading_top_after_hero']=await pg.evaluate("Math.round(document.getElementById('intake').getBoundingClientRect().top)")
     await pg.screenshot(path=SH+'/oc-empty-1440.png')
